@@ -14,11 +14,19 @@ LINE = "In 300 metres, turn right into the river. It is shorter."
 # not only white space. The line is 56 characters, 11 words.
 
 
-def main():
-    assert 1 <= len(LINE) <= 200 and LINE.strip(), "line fails the gate"
+def write_entry():
+    """Write the line to /output/entry.txt, then verify it landed intact."""
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
         f.write(LINE)
+    with open("/output/entry.txt", "r", encoding="utf-8", newline="\n") as f:
+        written = f.read()
+    assert written == LINE, "output does not match the line"
+
+
+def main():
+    assert 1 <= len(LINE) <= 200 and LINE.strip(), "line fails the gate"
+    write_entry()
 
 
 if __name__ == "__main__":
